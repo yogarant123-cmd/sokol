@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СОКОЛ — Автотехцентр в Кузнецке | ул. Стекловская, 102</title>
+    <meta name="description" content="Автотехцентр СОКОЛ в Кузнецке (ул. Стекловская, 102). Диагностика, ремонт ходовой, двигателя, плановое ТО. Точная смета до начала работ.">
+
+    <!-- Google Fonts: Manrope & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Manrope', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        canvas: '#F6F6F4',
+                        surface: '#FFFFFF',
+                        ink: '#111113',
+                        muted: '#66666E',
+                        line: '#E4E4E0',
+                        accent: '#D91E18',
+                        accentHover: '#B81712',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Тонкая архитектурная сетка для технических карточек */
+        .tech-grid {
+            background-image: 
+                linear-gradient(to right, rgba(17, 17, 19, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(17, 17, 19, 0.04) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        /* Плавное появление элементов */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.25s ease-out forwards;
+        }
+        /* Скрытие скроллбара для горизонтальных фильтров на мобильных */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-canvas text-ink font-sans antialiased selection:bg-accent selection:text-white">
+
+    <!-- ==================== ЛИПКАЯ ШАПКА (HEADER) ==================== -->
+    <header class="sticky top-0 z-40 bg-canvas/90 backdrop-blur-md border-b border-line">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                
+                <!-- Логотип -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-9 h-9 rounded-lg bg-surface border border-line flex items-center justify-center group-hover:border-accent transition-colors">
+                        <!-- Геометрический знак сокола / шеврона -->
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M3 7L12 13L21 7" stroke="#D91E18" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+                            <path d="M6 12.5L12 17L18 12.5" stroke="#D91E18" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+                            <path d="M12 17V21" stroke="#D91E18" stroke-width="2" stroke-linecap="square"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-lg font-extrabold tracking-tight leading-none text-ink">СОКОЛ</span>
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-muted mt-1 leading-none">Автотехцентр • Кузнецк</span>
+                    </div>
+                </a>
+
+                <!-- Навигация (Desktop) -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-muted">
+                    <a href="#services" class="hover:text-ink transition-colors">Услуги</a>
+                    <a href="#principles" class="hover:text-ink transition-colors">Как работаем</a>
+                    <a href="#contacts" class="hover:text-ink transition-colors">График и адрес</a>
+                </nav>
+
+                <!-- Правый блок: статус + кнопка -->
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <!-- Динамический статус работы (UTC+3) -->
+                    <div id="header-status" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface border border-line font-mono text-xs text-ink">
+                        <span id="header-status-dot" class="w-2 h-2 rounded-full bg-accent"></span>
+                        <span id="header-status-text">Проверка графика...</span>
+                    </div>
+
+                    <a href="#booking" class="inline-flex items-center justify-center px-4 py-2.5 sm:px-5 rounded-lg bg-ink text-white text-sm font-semibold hover:bg-accent transition-colors">
+                        Записаться
+                    </a>
+
+                    <!-- Кнопка мобильного меню -->
+                    <button id="mobile-menu-btn" type="button" aria-label="Открыть меню" class="md:hidden p-2.5 rounded-lg bg-surface border border-line text-ink hover:border-accent transition-colors">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D91E18" stroke-width="1.75" stroke-linecap="round">
+                            <line x1="4" y1="7" x2="20" y2="7"></line>
+                            <line x1="4" y1="12" x2="20" y2="12"></line>
+                            <line x1="4" y1="17" x2="20" y2="17"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Мобильное меню -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-line bg-surface">
+            <div class="px-4 py-4 space-y-3">
+                <div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-canvas border border-line font-mono text-xs">
+                    <span id="mobile-status-dot" class="w-2 h-2 rounded-full bg-accent"></span>
+                    <span id="mobile-status-text">Проверка графика...</span>
+                </div>
+                <nav class="flex flex-col space-y-1">
+                    <a href="#services" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-semibold text-ink hover:bg-canvas">Услуги и цены</a>
+                    <a href="#principles" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-semibold text-ink hover:bg-canvas">Как работаем</a>
+                    <a href="#contacts" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-semibold text-ink hover:bg-canvas">График и адрес</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- ==================== ПЕРВЫЙ ЭКРАН (HERO) ==================== -->
+        <section class="py-10 sm:py-16 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                
+                <!-- Левая часть: заголовок и CTA -->
+                <div class="lg:col-span-7 flex flex-col justify-between bg-surface border border-line rounded-2xl p-6 sm:p-10 lg:p-12">
+                    <div>
+                        <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted mb-6">
+                            <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+                            <span>г. Кузнецк • ул. Стекловская, 102</span>
+                        </div>
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-ink leading-[1.12]">
+                            Ремонт и обслуживание автомобилей в Кузнецке
+                        </h1>
+                        <p class="mt-5 text-base sm:text-lg text-muted max-w-xl leading-relaxed">
+                            Диагностика, ходовая часть, двигатель и плановое ТО. Называем точную стоимость до начала работ — без навязанных услуг.
+                        </p>
+                    </div>
+
+                    <div class="mt-8 sm:mt-10 pt-8 border-t border-line flex flex-col sm:flex-row gap-3">
+                        <a href="#booking" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-ink text-white text-sm font-semibold hover:bg-accent transition-colors">
+                            <span>Записаться на ремонт</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14"></path>
+                                <path d="m12 5 7 7-7 7"></path>
+                            </svg>
+                        </a>
+                        <a href="#services" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-canvas border border-line text-ink text-sm font-semibold hover:border-ink transition-colors">
+                            <span>Выбрать услуги</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Правая часть: Bento-карточка с адресом, графиком и техническим чертежом -->
+                <div class="lg:col-span-5 relative overflow-hidden bg-surface border border-line rounded-2xl p-6 sm:p-8 flex flex-col justify-between tech-grid">
+                    
+                    <!-- Деликатный фоновый SVG-чертеж автомобиля (профиль/шасси) -->
+                    <svg class="pointer-events-none select-none absolute -right-10 -bottom-6 w-72 h-40 opacity-[0.07]" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M20 95H62C65 78 80 68 98 68C116 68 131 78 134 95H206C209 78 224 68 242 68C260 68 275 78 278 95H305V72L282 58L235 28H115L72 58L20 68V95Z" stroke="#111113" stroke-width="2"/>
+                        <circle cx="98" cy="95" r="24" stroke="#111113" stroke-width="2"/>
+                        <circle cx="98" cy="95" r="10" stroke="#D91E18" stroke-width="2"/>
+                        <circle cx="242" cy="95" r="24" stroke="#111113" stroke-width="2"/>
+                        <circle cx="242" cy="95" r="10" stroke="#D91E18" stroke-width="2"/>
+                        <line x1="122" y1="95" x2="218" y2="95" stroke="#D91E18" stroke-width="1.5" stroke-dasharray="4 4"/>
+                        <line x1="115" y1="28" x2="115" y2="58" stroke="#111113" stroke-width="1.5"/>
+                        <line x1="185" y1="28" x2="185" y2="58" stroke="#111113" stroke-width="1.5"/>
+                    </svg>
+
+                    <div class="relative z-10 space-y-6">
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <div class="font-mono text-[11px] uppercase tracking-wider text-muted">Адрес техцентра</div>
+                                <div class="text-lg font-bold text-ink mt-1">ул. Стекловская, 102</div>
+                                <div class="text-sm text-muted">г. Кузнецк, Пензенская обл.</div>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-canvas border border-line flex items-center justify-center shrink-0">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D91E18" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- График работы в Bento-карточке -->
+                        <div class="bg-canvas/90 border border-line rounded-xl p-4 space-y-2.5 font-mono text-xs">
+                            <div class="flex items-center justify-between">
+                                <span class="text-muted">Пн — Пт</span>
+                                <span class="font-semibold text-ink">09:00 — 17:00</span>
+                            </div>
+                            <div class="flex items-center justify-between text-[11px]">
+                                <span class="text-muted">Обеденный перерыв</span>
+                                <span class="text-muted">13:00 — 14:00</span>
+                            </div>
+                            <div class="border-t border-line pt-2.5 flex items-center justify-between">
+                                <span class="text-muted">Суббота</span>
+                                <span class="font-semibold text-ink">09:00 — 13:00</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-muted">Воскресенье</span>
+                                <span class="text-accent font-semibold">Выходной</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Быстрые действия -->
+                    <div class="relative z-10 mt-6 grid grid-cols-2 gap-2.5">
+                        <button type="button" onclick="copyAddress()" class="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-surface border border-line text-xs font-semibold text-ink hover:border-accent transition-colors">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D91E18" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                            </svg>
+                            <span>Скопировать адрес</span>
+                        </button>
+                        <a href="https://yandex.ru/maps/?text=Кузнецк%20Стекловская%20102" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-surface border border-line text-xs font-semibold text-ink hover:border-accent transition-colors">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D91E18" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+                            </svg>
+                            <span>Маршрут</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== КАТАЛОГ УСЛУГ И ПРЕДВАРИТЕЛЬНЫЙ РАСЧЕТ ==================== -->
+        <section id="services" class="py-12 sm:py-16 border-t border-line scroll-mt-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <div class="font-mono text-xs uppercase tracking-wider text-accent font-semibold mb-2">01 / Каталог работ</div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">Услуги и ориентировочные цены</h2>
+                </div>
+                <p class="text-sm text-muted max-w-md">
+                    Отметьте нужные позиции, чтобы собрать предварительную заявку и сразу увидеть базовую стоимость работ.
+                </p>
+            </div>
+
+            <!-- Фильтры категорий -->
+            <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6" role="tablist">
+                <button type="button" data-category="all" class="tab-btn shrink-0 px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-ink text-white border border-ink">
+                    Все услуги
+                </button>
+                <button type="button" data-category="to" class="tab-btn shrink-0 px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-surface text-muted border border-line hover:text-ink hover:border-ink">
+                    ТО и масла
+                </button>
+                <button type="button" data-category="chassis" class="tab-btn shrink-0 px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-surface text-muted border border-line hover:text-ink hover:border-ink">
+                    Ходовая и тормоза
+                </button>
+                <button type="button" data-category="engine" class="tab-btn shrink-0 px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-surface text-muted border border-line hover:text-ink hover:border-ink">
+                    Двигатель и ГРМ
+                </button>
+                <button type="button" data-category="diag" class="tab-btn shrink-0 px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-surface text-muted border border-line hover:text-ink hover:border-ink">
+                    Диагностика
+                </button>
+            </div>
+
+            <!-- Сетка услуг (рендерится через JS) -->
+            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Карточки услуг вставляются скриптом -->
+            </div>
+        </section>
+
+        <!-- ==================== ПРИНЦИПЫ РАБОТЫ (BENTO 4 КАРТОЧКИ) ==================== -->
+        <section id="principles" class="py-12 sm:py-16 border-t border-line scroll-mt-20">
+            <div class="mb-8">
+                <div class="font-mono text-xs uppercase tracking-wider text-accent font-semibold mb-2">02 / Стандарты сервиса</div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">Как мы работаем</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Карточка 01 -->
+                <div class="bg-surface border border-line rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="font-mono text-xs text-muted">01 / ОСМОТР</span>
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D91E18" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"/>
+                                <path d="m21 21-4.3-4.3"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-base font-bold text-ink mb-2">Дефектовка перед ремонтом</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Показываем неисправность на подъемнике и согласовываем точную смету до начала любых работ.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Карточка 02 -->
+                <div class="bg-surface border border-line rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="font-mono text-xs text-muted">02 / ДЕТАЛИ</span>
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D91E18" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m7.5 4.27 9 5.15"/>
+                                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                                <path d="m3.3 7 8.7 5 8.7-5"/>
+                                <path d="M12 22V12"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-base font-bold text-ink mb-2">Запчасти на выбор</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Привезем проверенные аналоги или оригинал под ваш бюджет, либо аккуратно установим ваши детали.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Карточка 03 -->
+                <div class="bg-surface border border-line rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="font-mono text-xs text-muted">03 / СМЕТА</span>
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D91E18" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/>
+                                <path d="M8 7h8"/>
+                                <path d="M8 11h8"/>
+                                <path d="M8 15h5"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-base font-bold text-ink mb-2">Без скрытых доплат</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Никаких «внезапных» позиций в заказ-наряде при выдаче автомобиля. Все дополнительные работы — только по звонку.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Карточка 04 -->
+                <div class="bg-surface border border-line rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="font-mono text-xs text-muted">04 / ОТВЕТСТВЕННОСТЬ</span>
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D91E18" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+                                <path d="m9 12 2 2 4-4"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-base font-bold text-ink mb-2">Гарантия на работы</h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Отвечаем за каждый затянутый болт и выполненный узел. Соблюдаем регламент и моменты затяжки.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ФОРМА ЗАПИСИ НА СЕРВИС ==================== -->
+        <section id="booking" class="py-12 sm:py-16 border-t border-line scroll-mt-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- Левая колонка: сводка выбранных услуг -->
+                <div class="lg:col-span-5 bg-surface border border-line rounded-2xl p-6 sm:p-8">
+                    <div class="font-mono text-xs uppercase tracking-wider text-accent font-semibold mb-2">03 / Запись в бокс</div>
+                    <h2 class="text-2xl font-extrabold tracking-tight text-ink">Предварительная заявка</h2>
+                    <p class="text-sm text-muted mt-2">
+                        Мастер перезвонит в рабочее время, уточнит детали по автомобилю и подберет удобное окно.
+                    </p>
+
+                    <div class="mt-6 pt-6 border-t border-line">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-mono text-xs uppercase tracking-wider text-muted">Выбранные услуги</span>
+                            <button type="button" id="clear-services-btn" class="hidden font-mono text-xs text-accent hover:underline">
+                                Очистить
+                            </button>
+                        </div>
+
+                        <!-- Список выбранных услуг -->
+                        <div id="selected-services-list" class="space-y-2">
+                            <div class="p-4 rounded-xl bg-canvas border border-dashed border-line text-xs text-muted">
+                                Услуги пока не выбраны. Вы можете отметить их в каталоге выше или просто описать проблему в форме справа.
+                            </div>
+                        </div>
+
+                        <!-- Итоговая ориентировочная сумма -->
+                        <div id="selected-total-row" class="hidden mt-4 pt-4 border-t border-line flex items-baseline justify-between">
+                            <span class="text-sm font-medium text-muted">Ориентировочно</span>
+                            <span id="selected-total-price" class="font-mono text-xl font-bold text-ink">от 0 ₽</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая колонка: сама форма -->
+                <div class="lg:col-span-7 bg-surface border border-line rounded-2xl p-6 sm:p-8">
+                    <form id="booking-form" class="space-y-5" novalidate>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="car-model" class="block text-xs font-mono uppercase tracking-wider text-muted mb-2">
+                                    Марка и модель авто *
+                                </label>
+                                <input type="text" id="car-model" name="carModel" required placeholder="Например, Lada Vesta / Kia Rio"
+                                    class="w-full px-4 py-3 rounded-xl bg-canvas border border-line text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-ink focus:bg-surface transition-colors">
+                            </div>
+                            <div>
+                                <label for="client-name" class="block text-xs font-mono uppercase tracking-wider text-muted mb-2">
+                                    Ваше имя *
+                                </label>
+                                <input type="text" id="client-name" name="clientName" required placeholder="Алексей"
+                                    class="w-full px-4 py-3 rounded-xl bg-canvas border border-line text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-ink focus:bg-surface transition-colors">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="client-phone" class="block text-xs font-mono uppercase tracking-wider text-muted mb-2">
+                                    Телефон *
+                                </label>
+                                <input type="tel" id="client-phone" name="clientPhone" required placeholder="+7 (999) 000-00-00"
+                                    class="w-full px-4 py-3 rounded-xl bg-canvas border border-line font-mono text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-ink focus:bg-surface transition-colors">
+                            </div>
+                            <div>
+                                <label for="visit-date" class="block text-xs font-mono uppercase tracking-wider text-muted mb-2">
+                                    Желаемый день
+                                </label>
+                                <input type="date" id="visit-date" name="visitDate"
+                                    class="w-full px-4 py-3 rounded-xl bg-canvas border border-line font-mono text-sm text-ink focus:outline-none focus:border-ink focus:bg-surface transition-colors">
+                                <p id="date-hint" class="mt-1.5 font-mono text-[11px] text-muted">Пн–Пт 09:00–17:00, Сб 09:00–13:00 (Вс — выходной)</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="client-comment" class="block text-xs font-mono uppercase tracking-wider text-muted mb-2">
+                                Комментарий / описание проблемы
+                            </label>
+                            <textarea id="client-comment" name="comment" rows="3" placeholder="Стук спереди справа на кочках, нужна замена масла и фильтров..."
+                                class="w-full px-4 py-3 rounded-xl bg-canvas border border-line text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-ink focus:bg-surface transition-colors resize-none"></textarea>
+                        </div>
+
+                        <!-- Ошибка валидации -->
+                        <div id="form-error" class="hidden p-3.5 rounded-xl bg-red-50 border border-accent/30 text-xs text-accent font-medium">
+                            Пожалуйста, заполните обязательные поля: марку авто, имя и корректный номер телефона.
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                            <p class="text-xs text-muted">
+                                Демо-режим: данные никуда не передаются, заявка имитируется локально.
+                            </p>
+                            <button type="submit" class="shrink-0 inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-ink text-white text-sm font-semibold hover:bg-accent transition-colors">
+                                <span>Отправить заявку</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 12h14"/>
+                                    <path d="m12 5 7 7-7 7"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Экран успешной отправки -->
+                    <div id="booking-success" class="hidden py-6 animate-fade-up">
+                        <div class="w-12 h-12 rounded-xl bg-canvas border border-line flex items-center justify-center mb-5">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D91E18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                        </div>
+                        <div class="font-mono text-xs text-accent font-semibold uppercase tracking-wider mb-1">
+                            Заявка принята • <span id="order-number">#SKL-0000</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-ink mb-2">Спасибо, мы получили ваш запрос</h3>
+                        <p id="order-summary-text" class="text-sm text-muted leading-relaxed mb-6"></p>
+                        <button type="button" id="new-booking-btn" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-canvas border border-line text-sm font-semibold text-ink hover:border-ink transition-colors">
+                            Создать новую заявку
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== КОНТАКТЫ, ГРАФИК И СХЕМА ПРОЕЗДА ==================== -->
+        <section id="contacts" class="py-12 sm:py-16 border-t border-line scroll-mt-20">
+            <div class="mb-8">
+                <div class="font-mono text-xs uppercase tracking-wider text-accent font-semibold mb-2">04 / Локация</div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">График работы и схема проезда</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                
+                <!-- Левая колонка: адрес, таблица графика и кнопки маршрутов -->
+                <div class="lg:col-span-5 bg-surface border border-line rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+                    <div>
+                        <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-1">Адрес автотехцентра</div>
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="text-xl font-extrabold text-ink">г. Кузнецк, ул. Стекловская, 102</div>
+                            <button type="button" onclick="copyAddress()" title="Скопировать адрес" class="p-2.5 rounded-lg bg-canvas border border-line hover:border-accent transition-colors shrink-0">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D91E18" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="font-mono text-xs text-muted mt-1">53.116° N, 46.601° E • Пензенская область</div>
+                    </div>
+
+                    <!-- Таблица графика работы -->
+                    <div class="border border-line rounded-xl overflow-hidden font-mono text-xs">
+                        <div class="grid grid-cols-2 px-4 py-3 bg-canvas border-b border-line text-muted uppercase text-[11px]">
+                            <span>День недели</span>
+                            <span class="text-right">Часы работы</span>
+                        </div>
+                        <div class="divide-y divide-line bg-surface">
+                            <div data-day-group="weekday" class="grid grid-cols-2 px-4 py-3 items-center">
+                                <span class="text-ink font-medium">Пн — Пт</span>
+                                <span class="text-right text-ink font-semibold">09:00 — 17:00</span>
+                            </div>
+                            <div class="grid grid-cols-2 px-4 py-2.5 items-center bg-canvas/50 text-[11px]">
+                                <span class="text-muted">Перерыв (Пн–Пт)</span>
+                                <span class="text-right text-muted">13:00 — 14:00</span>
+                            </div>
+                            <div data-day-group="saturday" class="grid grid-cols-2 px-4 py-3 items-center">
+                                <span class="text-ink font-medium">Суббота</span>
+                                <span class="text-right text-ink font-semibold">09:00 — 13:00</span>
+                            </div>
+                            <div data-day-group="sunday" class="grid grid-cols-2 px-4 py-3 items-center">
+                                <span class="text-ink font-medium">Воскресенье</span>
+                                <span class="text-right text-accent font-semibold">Выходной</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Кнопки навигаторов -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <a href="https://yandex.ru/maps/?text=Кузнецк%20Стекловская%20102" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-ink text-white text-xs font-semibold hover:bg-accent transition-colors">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            <span>Яндекс Карты</span>
+                        </a>
+                        <a href="https://2gis.ru/search/Кузнецк%20Стекловская%20102" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-canvas border border-line text-ink text-xs font-semibold hover:border-ink transition-colors">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D91E18" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+                            </svg>
+                            <span>Открыть в 2ГИС</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Правая колонка: минималистичная монохромная SVG-схема квартала -->
+                <div class="lg:col-span-7 bg-surface border border-line rounded-2xl p-4 sm:p-6 flex flex-col justify-between relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-3 px-1">
+                        <span class="font-mono text-[11px] uppercase tracking-wider text-muted">Схема расположения • Кузнецк</span>
+                        <span class="font-mono text-[11px] text-ink font-semibold">ул. Стекловская, 102</span>
+                    </div>
+
+                    <div class="w-full h-72 sm:h-80 lg:h-full min-h-[280px] rounded-xl bg-canvas border border-line overflow-hidden relative">
+                        <svg viewBox="0 0 640 360" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема проезда: г. Кузнецк, ул. Стекловская, 102">
+                            <!-- Координатная сетка -->
+                            <defs>
+                                <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#E4E4E0" stroke-width="0.75"/>
+                                </pattern>
+                            </defs>
+                            <rect width="640" height="360" fill="#F6F6F4"/>
+                            <rect width="640" height="360" fill="url(#mapGrid)"/>
+
+                            <!-- Контуры кварталов и строений -->
+                            <rect x="40" y="36" width="120" height="84" rx="4" fill="#ECECE8" stroke="#DEDED8" stroke-width="1"/>
+                            <rect x="200" y="36" width="160" height="84" rx="4" fill="#ECECE8" stroke="#DEDED8" stroke-width="1"/>
+                            <rect x="400" y="36" width="190" height="84" rx="4" fill="#ECECE8" stroke="#DEDED8" stroke-width="1"/>
+
+                            <rect x="40" y="198" width="120" height="120" rx="4" fill="#ECECE8" stroke="#DEDED8" stroke-width="1"/>
+                            <rect x="200" y="198" width="140" height="58" rx="4" fill="#ECECE8" stroke="#DEDED8" stroke-width="1"/>
+                            <rect x="200" y="272" width="140" height="46" rx="4" fill="#ECECE8" stroke="#DEDED8" stroke-width="1"/>
+                            <rect x="400" y="198" width="190" height="120" rx="4" fill="#ECECE8" stroke="#DEDED8" stroke-width="1"/>
+
+                            <!-- Второстепенные улицы -->
+                            <line x1="180" y1="0" x2="180" y2="360" stroke="#FFFFFF" stroke-width="16"/>
+                            <line x1="180" y1="0" x2="180" y2="360" stroke="#E4E4E0" stroke-width="1" stroke-dasharray="4 4"/>
+
+                            <line x1="380" y1="0" x2="380" y2="360" stroke="#FFFFFF" stroke-width="16"/>
+                            <line x1="380" y1="0" x2="380" y2="360" stroke="#E4E4E0" stroke-width="1" stroke-dasharray="4 4"/>
+
+                            <!-- Главная улица: ул. Стекловская -->
+                            <line x1="0" y1="160" x2="640" y2="160" stroke="#FFFFFF" stroke-width="28"/>
+                            <line x1="0" y1="146" x2="640" y2="146" stroke="#D4D4CE" stroke-width="1"/>
+                            <line x1="0" y1="174" x2="640" y2="174" stroke="#D4D4CE" stroke-width="1"/>
+                            <line x1="0" y1="160" x2="640" y2="160" stroke="#C8C8C0" stroke-width="1" stroke-dasharray="8 8"/>
+
+                            <!-- Подпись улицы -->
+                            <text x="58" y="164" fill="#66666E" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" letter-spacing="1.5">УЛ. СТЕКЛОВСКАЯ</text>
+                            <text x="455" y="164" fill="#66666E" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" letter-spacing="1.5">УЛ. СТЕКЛОВСКАЯ</text>
+
+                            <!-- Здание автотехцентра СОКОЛ (102) -->
+                            <rect x="262" y="102" width="64" height="32" rx="3" fill="#111113"/>
+                            <text x="294" y="122" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">102</text>
+
+                            <!-- Красный маркер СОКОЛ -->
+                            <g transform="translate(294, 102)">
+                                <circle cx="0" cy="-16" r="18" fill="#D91E18" fill-opacity="0.14"/>
+                                <circle cx="0" cy="-16" r="7" fill="#D91E18" stroke="#FFFFFF" stroke-width="2"/>
+                                <!-- Выноска -->
+                                <rect x="14" y="-32" width="118" height="32" rx="6" fill="#111113"/>
+                                <text x="24" y="-18" fill="#FFFFFF" font-family="Manrope, sans-serif" font-size="11" font-weight="700">СОКОЛ</text>
+                                <text x="24" y="-7" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="9">СТЕКЛОВСКАЯ, 102</text>
+                            </g>
+
+                            <!-- Стрелка севера -->
+                            <g transform="translate(596, 32)">
+                                <circle cx="0" cy="0" r="14" fill="#FFFFFF" stroke="#E4E4E0" stroke-width="1"/>
+                                <path d="M0 -7L4 5L0 2L-4 5L0 -7Z" fill="#D91E18"/>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== ФУТЕР ==================== -->
+    <footer class="border-t border-line mt-8 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
+            <div>© Автотехцентр «СОКОЛ», г. Кузнецк, ул. Стекловская, 102.</div>
+            <div class="font-mono text-[11px]">Демонстрационная версия сайта</div>
+        </div>
+    </footer>
+
+    <!-- ==================== ПЛАВАЮЩАЯ ПАНЕЛЬ ВЫБРАННЫХ УСЛУГ ==================== -->
+    <div id="floating-cart" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-2xl hidden">
+        <div class="bg-ink text-white rounded-2xl px-4 py-3.5 sm:px-6 shadow-2xl border border-white/10 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 sm:gap-4">
+                <div class="w-9 h-9 rounded-xl bg-accent flex items-center justify-center font-mono text-sm font-bold shrink-0" id="floating-count">
+                    0
+                </div>
+                <div>
+                    <div class="text-xs text-white/60 font-mono uppercase tracking-wider">Выбрано услуг</div>
+                    <div class="text-sm sm:text-base font-bold font-mono" id="floating-total">от 0 ₽</div>
+                </div>
+            </div>
+            <a href="#booking" class="inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 rounded-xl bg-white text-ink text-xs sm:text-sm font-bold hover:bg-accent hover:text-white transition-colors shrink-0">
+                <span>Перейти к записи</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14"/>
+                    <path d="m12 5 7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST-УВЕДОМЛЕНИЕ ==================== -->
+    <div id="toast" class="fixed top-20 right-4 sm:right-6 z-50 hidden">
+        <div class="bg-ink text-white px-4 py-3 rounded-xl shadow-lg border border-white/10 flex items-center gap-2.5 text-xs font-medium">
+            <span class="w-2 h-2 rounded-full bg-accent"></span>
+            <span id="toast-text">Адрес скопирован в буфер обмена</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // 1. База данных услуг автотехцентра «СОКОЛ»
+        const SERVICES = [
+            {
+                id: 'oil-change',
+                category: 'to',
+                categoryLabel: 'ТО и масла',
+                title: 'Замена масла и фильтров',
+                description: 'Слив старого масла, замена масляного, воздушного и салонного фильтров, сброс межсервисного интервала.',
+                price: 800,
+                icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D91E18" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>`
+            },
+            {
+                id: 'chassis-diag',
+                category: 'diag',
+                categoryLabel: 'Диагностика',
+                title: 'Диагностика ходовой части',
+                description: 'Проверка сайлентблоков, шаровых опор, ступичных подшипников, амортизаторов и рулевых тяг на подъемнике.',
+                price: 600,
+                icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D91E18" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>`
+            },
+            {
+                id: 'comp-diag',
+                category: 'diag',
+                categoryLabel: 'Диагностика',
+                title: 'Компьютерная диагностика',
+                description: 'Считывание и расшифровка ошибок ЭБУ, проверка параметров датчиков двигателя, ABS и подушек безопасности.',
+                price: 1000,
+                icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D91E18" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/><path d="M7 11h2l1.5-3 3 6 1.5-3h2"/></svg>`
+            },
+            {
+                id: 'brake-pads',
+                category: 'chassis',
+                categoryLabel: 'Ходовая и тормоза',
+                title: 'Замена тормозных колодок',
+                description: 'Замена передних или задних колодок, очистка и смазка направляющих суппортов, проверка тормозных дисков.',
+                price: 900,
+                icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D91E18" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3"/><path d="M12 18v3"/><path d="M3 12h3"/><path d="M18 12h3"/></svg>`
+            },
+            {
+                id: 'suspension-repair',
+                category: 'chassis',
+                categoryLabel: 'Ходовая и тормоза',
+                title: 'Ремонт подвески',
+                description: 'Замена рычагов, стоек стабилизатора, амортизаторов, пружин и ступичных подшипников.',
+                price: 1200,
+                icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D91E18" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`
+            },
+            {
+                id: 'timing-belt',
+                category: 'engine',
+                categoryLabel: 'Двигатель и ГРМ',
+                title: 'Замена комплекта ГРМ',
+                description: 'Замена ремня или цепи ГРМ, роликов и водяного насоса (помпы) с точной выставкой меток.',
+                price: 4500,
+                icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D91E18" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`
+            },
+            {
+                id: 'clutch-replace',
+                category: 'engine',
+                categoryLabel: 'Двигатель и ГРМ',
+                title: 'Замена сцепления',
+                description: 'Снятие КПП, замена диска, корзины и выжимного подшипника, проверка состояния маховика.',
+                price: 5000,
+                icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D91E18" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5"/><path d="m19.8 16.5-4.3-2.5"/><path d="m4.2 16.5 4.3-2.5"/></svg>`
+            },
+            {
+                id: 'cooling-system',
+                category: 'to',
+                categoryLabel: 'ТО и масла',
+                title: 'Обслуживание системы охлаждения',
+                description: 'Замена антифриза, термостата, радиатора или патрубков, опрессовка системы на герметичность.',
+                price: 1500,
+                icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D91E18" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>`
+            },
+            {
+                id: 'spark-plugs',
+                category: 'to',
+                categoryLabel: 'ТО и масла',
+                title: 'Замена свечей и тех. жидкостей',
+                description: 'Замена свечей зажигания, тормозной жидкости и масла в КПП с проверкой уровня.',
+                price: 900,
+                icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D91E18" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>`
+            }
+        ];
+
+        // Состояние приложения
+        let activeCategory = 'all';
+        const selectedServiceIds = new Set();
+
+        // Форматирование цены в рублях
+        function formatPrice(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+        }
+
+        // 2. Расчет реального статуса работы по времени Кузнецка (UTC+3)
+        function updateWorkStatus() {
+            try {
+                const now = new Date();
+                // Переводим текущее время в UTC+3 (Пензенская область / Москва)
+                const utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
+                const mskDate = new Date(utcMs + (3 * 3600000));
+
+                const day = mskDate.getDay(); // 0 = Вс, 1-5 = Пн-Пт, 6 = Сб
+                const minutes = mskDate.getHours() * 60 + mskDate.getMinutes();
+
+                let statusText = 'Сейчас закрыто';
+                let isOpen = false;
+                let isBreak = false;
+
+                if (day >= 1 && day <= 5) {
+                    // Будни: 09:00–17:00, перерыв 13:00–14:00
+                    if (minutes >= 540 && minutes < 780) {
+                        statusText = 'Открыто до 17:00';
+                        isOpen = true;
+                    } else if (minutes >= 780 && minutes < 840) {
+                        statusText = 'Перерыв до 14:00';
+                        isBreak = true;
+                    } else if (minutes >= 840 && minutes < 1020) {
+                        statusText = 'Открыто до 17:00';
+                        isOpen = true;
+                    }
+                } else if (day === 6) {
+                    // Суббота: 09:00–13:00
+                    if (minutes >= 540 && minutes < 780) {
+                        statusText = 'Открыто до 13:00';
+                        isOpen = true;
+                    }
+                }
+
+                // Обновляем индикаторы в шапке и мобильном меню
+                const dots = [document.getElementById('header-status-dot'), document.getElementById('mobile-status-dot')];
+                const texts = [document.getElementById('header-status-text'), document.getElementById('mobile-status-text')];
+
+                dots.forEach(dot => {
+                    if (!dot) return;
+                    dot.className = 'w-2 h-2 rounded-full ' + (isOpen ? 'bg-emerald-600' : (isBreak ? 'bg-amber-500' : 'bg-accent'));
+                });
+                texts.forEach(el => {
+                    if (el) el.textContent = statusText;
+                });
+
+                // Подсветка текущего дня в таблице контактов
+                document.querySelectorAll('[data-day-group]').forEach(row => {
+                    row.classList.remove('bg-canvas');
+                    const group = row.getAttribute('data-day-group');
+                    if ((day >= 1 && day <= 5 && group === 'weekday') ||
+                        (day === 6 && group === 'saturday') ||
+                        (day === 0 && group === 'sunday')) {
+                        row.classList.add('bg-canvas');
+                    }
+                });
+            } catch (err) {
+                console.error('Ошибка расчета статуса работы:', err);
+            }
+        }
+
+        // 3. Рендер каталога услуг
+        function renderServices() {
+            const grid = document.getElementById('services-grid');
+            if (!grid) return;
+
+            const filtered = activeCategory === 'all'
+                ? SERVICES
+                : SERVICES.filter(s => s.category === activeCategory);
+
+            grid.innerHTML = filtered.map(service => {
+                const isSelected = selectedServiceIds.has(service.id);
+                return `
+                    <article class="bg-surface border ${isSelected ? 'border-accent ring-1 ring-accent/20' : 'border-line'} rounded-2xl p-6 flex flex-col justify-between transition-all hover:border-ink/40">
+                        <div>
+                            <div class="flex items-start justify-between gap-4 mb-4">
+                                <div class="w-10 h-10 rounded-xl bg-canvas border border-line flex items-center justify-center shrink-0">
+                                    ${service.icon}
+                                </div>
+                                <span class="font-mono text-[11px] text-muted bg-canvas px-2.5 py-1 rounded-md border border-line">
+                                    ${service.categoryLabel}
+                                </span>
+                            </div>
+                            <h3 class="text-base font-bold text-ink leading-snug mb-2">${service.title}</h3>
+                            <p class="text-sm text-muted leading-relaxed">${service.description}</p>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-line flex items-center justify-between gap-3">
+                            <div>
+                                <div class="font-mono text-[10px] uppercase text-muted">Стоимость</div>
+                                <div class="font-mono text-base font-bold text-ink">от ${formatPrice(service.price)}</div>
+                            </div>
+                            <button type="button" onclick="toggleService('${service.id}')"
+                                class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors ${
+                                    isSelected
+                                        ? 'bg-accent text-white hover:bg-accentHover'
+                                        : 'bg-canvas border border-line text-ink hover:border-ink'
+                                }">
+                                ${isSelected ? 'В заявке ✓' : '+ Добавить'}
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // 4. Добавление / удаление услуги в заявку
+        function toggleService(id) {
+            if (selectedServiceIds.has(id)) {
+                selectedServiceIds.delete(id);
+            } else {
+                selectedServiceIds.add(id);
+            }
+            renderServices();
+            updateSelectedSummary();
+        }
+
+        // Обновление сводки в форме и плавающей панели
+        function updateSelectedSummary() {
+            const listEl = document.getElementById('selected-services-list');
+            const totalRow = document.getElementById('selected-total-row');
+            const totalPriceEl = document.getElementById('selected-total-price');
+            const clearBtn = document.getElementById('clear-services-btn');
+
+            const floatingCart = document.getElementById('floating-cart');
+            const floatingCount = document.getElementById('floating-count');
+            const floatingTotal = document.getElementById('floating-total');
+
+            const selectedItems = SERVICES.filter(s => selectedServiceIds.has(s.id));
+            const totalSum = selectedItems.reduce((acc, item) => acc + item.price, 0);
+
+            if (selectedItems.length === 0) {
+                listEl.innerHTML = `
+                    <div class="p-4 rounded-xl bg-canvas border border-dashed border-line text-xs text-muted">
+                        Услуги пока не выбраны. Вы можете отметить их в каталоге выше или просто описать проблему в форме справа.
+                    </div>
+                `;
+                totalRow.classList.add('hidden');
+                clearBtn.classList.add('hidden');
+                floatingCart.classList.add('hidden');
+            } else {
+                listEl.innerHTML = selectedItems.map(item => `
+                    <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-canvas border border-line text-xs">
+                        <div class="font-medium text-ink">${item.title}</div>
+                        <div class="flex items-center gap-3 shrink-0">
+                            <span class="font-mono font-semibold text-ink">от ${formatPrice(item.price)}</span>
+                            <button type="button" onclick="toggleService('${item.id}')" aria-label="Удалить услугу" class="text-muted hover:text-accent transition-colors">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+
+                totalPriceEl.textContent = 'от ' + formatPrice(totalSum);
+                totalRow.classList.remove('hidden');
+                clearBtn.classList.remove('hidden');
+
+                floatingCount.textContent = selectedItems.length;
+                floatingTotal.textContent = 'от ' + formatPrice(totalSum);
+                floatingCart.classList.remove('hidden');
+            }
+        }
+
+        // 5. Копирование адреса (с поддержкой iFrame через execCommand)
+        function copyAddress() {
+            const address = 'г. Кузнецк, ул. Стекловская, 102';
+            const textArea = document.createElement('textarea');
+            textArea.value = address;
+            textArea.style.position = 'fixed';
+            textArea.style.opacity = '0';
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Адрес скопирован: ' + address);
+            } catch (err) {
+                showToast('Не удалось скопировать адрес');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        // Всплывающее уведомление (Toast)
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            if (!toast || !toastText) return;
+
+            toastText.textContent = message;
+            toast.classList.remove('hidden');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // 6. Маска телефона +7 (___) ___-__-__
+        function initPhoneMask() {
+            const phoneInput = document.getElementById('client-phone');
+            if (!phoneInput) return;
+
+            phoneInput.addEventListener('input', (e) => {
+                let digits = e.target.value.replace(/\D/g, '');
+                if (digits.startsWith('8')) digits = '7' + digits.slice(1);
+                if (digits.length > 0 && !digits.startsWith('7')) digits = '7' + digits;
+                digits = digits.slice(0, 11);
+
+                let formatted = '';
+                if (digits.length > 0) formatted = '+7';
+                if (digits.length > 1) formatted += ' (' + digits.slice(1, 4);
+                if (digits.length >= 4) formatted += ') ' + digits.slice(4, 7);
+                if (digits.length >= 7) formatted += '-' + digits.slice(7, 9);
+                if (digits.length >= 9) formatted += '-' + digits.slice(9, 11);
+
+                e.target.value = formatted;
+            });
+        }
+
+        // 7. Инициализация событий после загрузки DOM
+        document.addEventListener('DOMContentLoaded', () => {
+            updateWorkStatus();
+            setInterval(updateWorkStatus, 60000);
+
+            renderServices();
+            updateSelectedSummary();
+            initPhoneMask();
+
+            // Минимальная дата в календаре — сегодня
+            const dateInput = document.getElementById('visit-date');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.min = today;
+                dateInput.addEventListener('change', () => {
+                    const hint = document.getElementById('date-hint');
+                    if (!dateInput.value) return;
+                    const chosen = new Date(dateInput.value + 'T12:00:00');
+                    if (chosen.getDay() === 0) {
+                        hint.textContent = 'Воскресенье — выходной день. Пожалуйста, выберите другой день.';
+                        hint.classList.remove('text-muted');
+                        hint.classList.add('text-accent', 'font-semibold');
+                    } else {
+                        hint.textContent = 'Пн–Пт 09:00–17:00, Сб 09:00–13:00 (Вс — выходной)';
+                        hint.classList.remove('text-accent', 'font-semibold');
+                        hint.classList.add('text-muted');
+                    }
+                });
+            }
+
+            // Переключение табов категорий
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeCategory = btn.getAttribute('data-category');
+                    document.querySelectorAll('.tab-btn').forEach(b => {
+                        b.className = 'tab-btn shrink-0 px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-surface text-muted border border-line hover:text-ink hover:border-ink';
+                    });
+                    btn.className = 'tab-btn shrink-0 px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-ink text-white border border-ink';
+                    renderServices();
+                });
+            });
+
+            // Очистка выбранных услуг
+            const clearBtn = document.getElementById('clear-services-btn');
+            if (clearBtn) {
+                clearBtn.addEventListener('click', () => {
+                    selectedServiceIds.clear();
+                    renderServices();
+                    updateSelectedSummary();
+                });
+            }
+
+            // Мобильное меню
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+                document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                    link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+                });
+            }
+
+            // Обработка отправки формы (демо-режим)
+            const form = document.getElementById('booking-form');
+            const formError = document.getElementById('form-error');
+            const bookingSuccess = document.getElementById('booking-success');
+            const newBookingBtn = document.getElementById('new-booking-btn');
+
+            if (form) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const carModel = document.getElementById('car-model').value.trim();
+                    const clientName = document.getElementById('client-name').value.trim();
+                    const clientPhone = document.getElementById('client-phone').value.trim();
+                    const phoneDigits = clientPhone.replace(/\D/g, '');
+
+                    if (!carModel || !clientName || phoneDigits.length < 11) {
+                        formError.classList.remove('hidden');
+                        return;
+                    }
+
+                    formError.classList.add('hidden');
+
+                    // Генерация номера демо-заявки
+                    const randomOrder = 'SKL-' + Math.floor(1000 + Math.random() * 9000);
+                    document.getElementById('order-number').textContent = '#' + randomOrder;
+
+                    const selectedCount = selectedServiceIds.size;
+                    const summaryText = selectedCount > 0
+                        ? `${clientName}, заявка на автомобиль ${carModel} (${selectedCount} усл.) зарегистрирована. Мастер свяжется по номеру ${clientPhone} в рабочее время.`
+                        : `${clientName}, заявка на автомобиль ${carModel} зарегистрирована. Мастер свяжется по номеру ${clientPhone} в рабочее время.`;
+
+                    document.getElementById('order-summary-text').textContent = summaryText;
+
+                    form.classList.add('hidden');
+                    bookingSuccess.classList.remove('hidden');
+                    document.getElementById('floating-cart').classList.add('hidden');
+                });
+            }
+
+            if (newBookingBtn) {
+                newBookingBtn.addEventListener('click', () => {
+                    form.reset();
+                    bookingSuccess.classList.add('hidden');
+                    form.classList.remove('hidden');
+                    updateSelectedSummary();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
